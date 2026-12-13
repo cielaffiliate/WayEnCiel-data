@@ -1,12 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://wayenciel.app/schema/zone-dataset/v1.json",
-  "title": "Way En Ciel zone dataset (v1)",
-  "description": "Published by the data pipeline (dist/zones.json) and downloaded by the app. Zone data never ships inside the app binary, so it can change without a store release.",
+  "$id": "https://wayenciel.app/schema/zone-dataset/v2.json",
+  "title": "Way En Ciel zone dataset (v2)",
+  "description": "Published by the data pipeline as zones.v2.json and downloaded by the app. Zone data can change without an app-store release. v2 adds: charge, plate-rotation and registration-origin rules, permits and exemptions, seasons, pollution-episode activation, road-segment geometry, danger zones and per-country reporting policies.",
   "type": "object",
-  "required": ["schemaVersion", "datasetVersion", "generatedAt", "schemes", "sources", "zones"],
+  "required": ["schemaVersion", "datasetVersion", "generatedAt", "schemes", "sources", "reportingPolicies", "zones"],
   "properties": {
-    "schemaVersion": { "const": 1 },
+    "schemaVersion": { "const": 2 },
     "datasetVersion": { "type": "string", "description": "UTC timestamp id, e.g. 20261213T020000Z" },
     "generatedAt": { "type": "string", "format": "date-time" },
     "schemes": {
@@ -15,6 +15,12 @@
       "additionalProperties": { "$ref": "#/$defs/scheme" }
     },
     "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "reportingPolicies": {
+      "type": "object",
+      "description": "Community-report rules per ISO country code, plus 'default'. Legal settings: changes always need human review.",
+      "required": ["default"],
+      "additionalProperties": { "$ref": "#/$defs/reportingPolicy" }
+    },
     "zones": { "type": "array", "items": { "$ref": "#/$defs/zone" } }
   },
   "$defs": {
@@ -44,22 +50,47 @@
         "sourceLastModified": { "type": ["string", "null"] }
       }
     },
+    "reportingPolicy": {
+      "type": "object",
+      "required": ["police", "categories"],
+      "properties": {
+        "police": {
+          "enum": ["off", "danger_zone", "exact"],
+          "description": "off: no police/speed-check category (DE, CH). danger_zone: shown only as a broad, cause-free danger zone (FR convention). exact: shown as reported."
+        },
+        "categories": {
+          "type": "array",
+          "items": { "enum": ["accident", "hazard", "roadworks", "animal", "traffic", "police"] }
+        },
+        "note": { "type": "string" }
+      }
+    },
     "zone": {
       "type": "object",
       "required": ["id", "country", "type", "name", "geometry", "bbox", "rules", "provenance", "issues"],
       "properties": {
         "id": { "type": "string", "description": "Stable id: '<country>:<source record id>'" },
         "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
-        "type": { "enum": ["lez", "ztl", "charge"] },
+        "type": { "enum": ["lez", "ztl", "charge", "plate_restriction", "origin_restriction", "danger"] },
         "name": { "type": "string" },
         "city": { "type": ["string", "null"] },
         "geometry": {
           "type": "object",
           "required": ["type", "coordinates"],
-          "properties": { "type": { "const": "MultiPolygon" }, "coordinates": { "type": "array" } }
+          "properties": {
+            "type": { "enum": ["MultiPolygon", "MultiLineString"], "description": "MultiLineString = road segments (e.g. a single banned street)." },
+            "coordinates": { "type": "array" },
+            "bufferMeters": { "type": "number", "description": "Required for MultiLineString: distance from the line that counts as on the road." }
+          }
         },
         "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
-        "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } },
+        "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" }, "description": "Empty for danger zones." },
+        "danger": {
+          "type": "object",
+          "description": "Only for type 'danger'. Built from official accident data or reports, never from users' speed statistics (patent guardrail).",
+          "required": ["category"],
+          "properties": { "category": { "enum": ["accident_blackspot", "generic", "roadworks", "hazard"] } }
+        },
         "links": {
           "type": "object",
           "properties": { "info": { "type": ["string", "null"] }, "legal": { "type": ["string", "null"] } }
@@ -86,18 +117,66 @@
       "type": "object",
       "required": ["kind", "vehicleClasses", "schedule", "validFrom"],
       "properties": {
-        "kind": { "enum": ["emission_ban", "access_permit", "charge"] },
+        "kind": { "enum": ["emission_ban", "access_permit", "charge", "plate_rotation", "registration_origin"] },
         "vehicleClasses": {
           "type": "array",
           "items": { "enum": ["car", "van", "truck", "bus", "motorcycle", "motorhome"] },
           "minItems": 1
         },
-        "scheme": { "type": "string", "description": "Key into 'schemes' (emission_ban only)." },
-        "bannedFrom": { "type": "string", "description": "First banned level; it and every dirtier level are banned." },
         "schedule": { "type": "string", "description": "When the restriction is ACTIVE. Subset of OSM opening_hours the app can parse." },
         "scheduleRaw": { "type": ["string", "null"], "description": "Original value from the source, before normalisation." },
         "validFrom": { "type": "string", "format": "date" },
-        "validTo": { "type": ["string", "null"], "format": "date" }
+        "validTo": { "type": ["string", "null"], "format": "date" },
+        "season": {
+          "type": "object",
+          "description": "Yearly window, may wrap over New Year (e.g. Korea Dec 1 - Mar 31).",
+          "required": ["from", "to"],
+          "properties": { "from": { "type": "string", "pattern": "^\\d{2}-\\d{2}$" }, "to": { "type": "string", "pattern": "^\\d{2}-\\d{2}$" } }
+        },
+        "activation": {
+          "type": "object",
+          "description": "Rule applies only while the named pollution episode / alert is declared.",
+          "required": ["type", "episodeId"],
+          "properties": { "type": { "const": "episode" }, "episodeId": { "type": "string" } }
+        },
+        "exempt": {
+          "type": "object",
+          "description": "Vehicles the rule does not apply to. Unknown vehicle data never counts as exempt.",
+          "properties": {
+            "fuels": { "type": "array", "items": { "enum": ["petrol", "diesel", "hybridPetrol", "plugInHybrid", "lpg", "cng", "electric", "hydrogen"] } },
+            "permits": { "type": "array", "items": { "type": "string" } },
+            "levels": { "type": "object", "additionalProperties": { "type": "array", "items": { "type": "string" } }, "description": "scheme id -> exempt levels" }
+          }
+        },
+        "scheme": { "type": "string", "description": "Key into 'schemes' (emission_ban; optional for charge)." },
+        "bannedFrom": { "type": "string", "description": "emission_ban: first banned level; it and every dirtier level are banned." },
+        "permits": { "type": "array", "items": { "type": "string" }, "description": "access_permit: permit ids that grant access (ZTL)." },
+        "charge": {
+          "type": "object",
+          "required": ["amount", "currency", "per"],
+          "properties": {
+            "amount": { "type": "number", "minimum": 0 },
+            "currency": { "type": "string", "pattern": "^[A-Z]{3}$" },
+            "per": { "enum": ["day", "entry", "passage"] }
+          }
+        },
+        "chargedFrom": { "type": "string", "description": "charge with scheme: first charged level (e.g. London ULEZ non-compliant)." },
+        "plateRotation": {
+          "type": "object",
+          "required": ["byDay"],
+          "properties": {
+            "byDay": {
+              "type": "object",
+              "description": "Weekday (Mo..Su) -> banned last plate digits.",
+              "additionalProperties": { "type": "array", "items": { "type": "integer", "minimum": 0, "maximum": 9 } }
+            }
+          }
+        },
+        "origin": {
+          "type": "object",
+          "required": ["allowed"],
+          "properties": { "allowed": { "type": "array", "items": { "type": "string", "pattern": "^[A-Z]{2}(-[A-Z0-9]{1,3})?$" } } }
+        }
       }
     }
   }
