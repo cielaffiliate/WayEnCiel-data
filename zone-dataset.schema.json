@@ -1,0 +1,104 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wayenciel.app/schema/zone-dataset/v1.json",
+  "title": "Way En Ciel zone dataset (v1)",
+  "description": "Published by the data pipeline (dist/zones.json) and downloaded by the app. Zone data never ships inside the app binary, so it can change without a store release.",
+  "type": "object",
+  "required": ["schemaVersion", "datasetVersion", "generatedAt", "schemes", "sources", "zones"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "datasetVersion": { "type": "string", "description": "UTC timestamp id, e.g. 20261213T020000Z" },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "schemes": {
+      "type": "object",
+      "description": "Emission classification systems. 'levels' is ordered cleanest -> dirtiest.",
+      "additionalProperties": { "$ref": "#/$defs/scheme" }
+    },
+    "sources": { "type": "array", "items": { "$ref": "#/$defs/source" } },
+    "zones": { "type": "array", "items": { "$ref": "#/$defs/zone" } }
+  },
+  "$defs": {
+    "scheme": {
+      "type": "object",
+      "required": ["name", "levels", "stickerRequired"],
+      "properties": {
+        "name": { "type": "string" },
+        "country": { "type": "string" },
+        "levels": { "type": "array", "items": { "type": "string" }, "minItems": 2 },
+        "stickerRequired": { "type": "boolean", "description": "A physical/digital sticker must be displayed even if the vehicle qualifies." },
+        "officialIssuerUrl": { "type": ["string", "null"], "description": "Official (non-reseller) place to obtain the sticker." }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "name", "publisher", "license", "attribution", "url", "fetchedAt"],
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "publisher": { "type": "string" },
+        "license": { "type": "string", "description": "SPDX-like id, e.g. ODbL-1.0, DL-DE-BY-2.0, CC-BY-4.0" },
+        "licenseUrl": { "type": "string" },
+        "attribution": { "type": "string", "description": "Exact text the app must show." },
+        "url": { "type": "string" },
+        "fetchedAt": { "type": "string", "format": "date-time" },
+        "sourceLastModified": { "type": ["string", "null"] }
+      }
+    },
+    "zone": {
+      "type": "object",
+      "required": ["id", "country", "type", "name", "geometry", "bbox", "rules", "provenance", "issues"],
+      "properties": {
+        "id": { "type": "string", "description": "Stable id: '<country>:<source record id>'" },
+        "country": { "type": "string", "pattern": "^[A-Z]{2}$" },
+        "type": { "enum": ["lez", "ztl", "charge"] },
+        "name": { "type": "string" },
+        "city": { "type": ["string", "null"] },
+        "geometry": {
+          "type": "object",
+          "required": ["type", "coordinates"],
+          "properties": { "type": { "const": "MultiPolygon" }, "coordinates": { "type": "array" } }
+        },
+        "bbox": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+        "rules": { "type": "array", "items": { "$ref": "#/$defs/rule" } },
+        "links": {
+          "type": "object",
+          "properties": { "info": { "type": ["string", "null"] }, "legal": { "type": ["string", "null"] } }
+        },
+        "provenance": {
+          "type": "object",
+          "required": ["sourceId", "sourceRecordId", "lastVerified", "verifiedBy", "confidence"],
+          "properties": {
+            "sourceId": { "type": "string" },
+            "sourceRecordId": { "type": "string" },
+            "lastVerified": { "type": "string", "format": "date" },
+            "verifiedBy": { "enum": ["official-source", "human", "ai"] },
+            "confidence": { "enum": ["high", "medium", "low"] }
+          }
+        },
+        "issues": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Data quality flags; the app shows a warning when non-empty."
+        }
+      }
+    },
+    "rule": {
+      "type": "object",
+      "required": ["kind", "vehicleClasses", "schedule", "validFrom"],
+      "properties": {
+        "kind": { "enum": ["emission_ban", "access_permit", "charge"] },
+        "vehicleClasses": {
+          "type": "array",
+          "items": { "enum": ["car", "van", "truck", "bus", "motorcycle", "motorhome"] },
+          "minItems": 1
+        },
+        "scheme": { "type": "string", "description": "Key into 'schemes' (emission_ban only)." },
+        "bannedFrom": { "type": "string", "description": "First banned level; it and every dirtier level are banned." },
+        "schedule": { "type": "string", "description": "When the restriction is ACTIVE. Subset of OSM opening_hours the app can parse." },
+        "scheduleRaw": { "type": ["string", "null"], "description": "Original value from the source, before normalisation." },
+        "validFrom": { "type": "string", "format": "date" },
+        "validTo": { "type": ["string", "null"], "format": "date" }
+      }
+    }
+  }
+}

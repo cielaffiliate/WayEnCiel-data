@@ -1,0 +1,26 @@
+# Way En Ciel – zone data
+
+Low-emission and restricted-traffic zone data used by the Way En Ciel app,
+updated automatically from official open data. Each zone records its source,
+licence, last-verified date, confidence and data-quality notes.
+
+- `manifest.json` – version, sha256, size (small; poll this)
+- `zones.json` – the dataset ([schema v1](zone-dataset.schema.json))
+- `report.md` – what changed in the latest release
+
+**Road signs always take precedence.** This data may be incomplete or out of date.
+
+## Licence and attribution
+
+This dataset is made available under the
+[Open Database License (ODbL) 1.0](https://opendatacommons.org/licenses/odbl/1-0/).
+
+It contains information from:
+
+- **France** – Base nationale consolidée des Zones à Faibles Émissions,
+  transport.data.gouv.fr, licence ODbL 1.0
+- **Germany** – Umweltzonen in Deutschland, © Umweltbundesamt (UBA),
+  Datenlizenz Deutschland – Namensnennung – Version 2.0 (https://www.govdata.de/dl-de/by-2-0).
+  Zone status and sticker rules checked against the UBA overview at https://gis.uba.de/website/umweltzonen/
+
+Each source's exact attribution text is also in `zones.json` (`sources[].attribution`).
