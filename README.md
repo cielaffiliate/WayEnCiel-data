@@ -32,4 +32,7 @@ It contains information from:
   LEZ Antwerpen: © OpenStreetMap contributors, ODbL 1.0.
   Access rules checked against lez.brussels, vlaanderen.be and slimnaarantwerpen.be.
 
+- **Italy** – ZTL, Area B and Area C: © Comune di Milano; ZTL: © Comune di Bologna,
+  © Comune di Genova; all CC BY 4.0. Area B/C rules checked against public sources.
+
 Each source's exact attribution text is also in `zones.v2.json` (`sources[].attribution`).
