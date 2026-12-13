@@ -1,12 +1,13 @@
 # Way En Ciel – zone data
 
-Low-emission and restricted-traffic zone data used by the Way En Ciel app,
-updated automatically from official open data. Each zone records its source,
-licence, last-verified date, confidence and data-quality notes.
+Low-emission, zero-emission and road-charging zone data used by the Way En Ciel
+app, updated automatically from official open data. Each zone records its
+source, licence, last-verified date, confidence and data-quality notes.
 
-- `manifest.json` – version, sha256, size (small; poll this)
-- `zones.json` – the dataset ([schema v1](zone-dataset.schema.json))
+- `manifest.v2.json` – version, sha256, size (small; poll this)
+- `zones.v2.json` – the dataset ([schema v2](zone-dataset.schema.json))
 - `report.md` – what changed in the latest release
+- `manifest.json` / `zones.json` – frozen schema v1 files, kept for old app builds
 
 **Road signs always take precedence.** This data may be incomplete or out of date.
 
@@ -22,5 +23,13 @@ It contains information from:
 - **Germany** – Umweltzonen in Deutschland, © Umweltbundesamt (UBA),
   Datenlizenz Deutschland – Namensnennung – Version 2.0 (https://www.govdata.de/dl-de/by-2-0).
   Zone status and sticker rules checked against the UBA overview at https://gis.uba.de/website/umweltzonen/
+- **Netherlands** – Emissiezones, Nationaal Dataportaal Wegverkeer (NDW), CC0 1.0
+- **United Kingdom (London)** – ULEZ and Congestion Charge boundaries, Transport for London /
+  Greater London Authority. Contains public sector information licensed under the
+  Open Government Licence v2.0. Charges and hours checked against tfl.gov.uk.
+- **Belgium** – LEZ Bruxelles: © Bruxelles Environnement, CC BY 4.0;
+  LEZ Gent: © Stad Gent, Modellicentie Gratis Hergebruik;
+  LEZ Antwerpen: © OpenStreetMap contributors, ODbL 1.0.
+  Access rules checked against lez.brussels, vlaanderen.be and slimnaarantwerpen.be.
 
-Each source's exact attribution text is also in `zones.json` (`sources[].attribution`).
+Each source's exact attribution text is also in `zones.v2.json` (`sources[].attribution`).
