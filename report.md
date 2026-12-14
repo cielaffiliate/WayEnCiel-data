@@ -1,42 +1,9 @@
-# Zone data update 20261213T125837Z
+# Zone data update 20261214T050704Z
 
 Safe to auto-publish (only tightening/neutral changes)
 
-Summary: {'tightening': 33}
+Summary: {'neutral': 31}
 
-- `IT:milano-ztl-200` added → **tightening** 
-- `IT:genova-ztl-borgo-marinaro-vernazzola` added → **tightening** 
-- `IT:milano-area-c` added → **tightening** 
-- `IT:milano-ztl-202` added → **tightening** 
-- `IT:milano-ztl-221` added → **tightening** 
-- `IT:milano-ztl-195` added → **tightening** 
-- `IT:genova-ztl-bolzaneto` added → **tightening** 
-- `IT:milano-ztl-1104` added → **tightening** 
-- `IT:milano-ztl-1067` added → **tightening** 
-- `IT:milano-ztl-1102` added → **tightening** 
-- `IT:genova-ztl-molo` added → **tightening** 
-- `IT:genova-ztl-nervi` added → **tightening** 
-- `IT:milano-ztl-194` added → **tightening** 
-- `IT:genova-ztl-castelletto` added → **tightening** 
-- `IT:bologna-ztl` added → **tightening** 
-- `IT:milano-ztl-203` added → **tightening** 
-- `IT:milano-ztl-1107` added → **tightening** 
-- `IT:milano-ztl-1113` added → **tightening** 
-- `IT:milano-ztl-214` added → **tightening** 
-- `IT:milano-ztl-201` added → **tightening** 
-- `IT:milano-ztl-204` added → **tightening** 
-- `IT:genova-ztl-boccadasse` added → **tightening** 
-- `IT:milano-ztl-213` added → **tightening** 
-- `IT:milano-ztl-1023` added → **tightening** 
-- `IT:milano-ztl-224` added → **tightening** 
-- `IT:milano-ztl-212` added → **tightening** 
-- `IT:genova-ztl-rivarolo` added → **tightening** 
-- `IT:milano-ztl-199` added → **tightening** 
-- `IT:milano-ztl-211` added → **tightening** 
-- `IT:milano-ztl-220` added → **tightening** 
-- `IT:genova-ztl-centro-storico` added → **tightening** 
-- `IT:milano-area-b` added → **tightening** 
-- `IT:milano-ztl-210` added → **tightening** 
 
 ## Sources
 - fr-bnzfe: 32 zones, licence ODbL-1.0, upstream modified 2026-03-26T10:37:42.370000+00:00
