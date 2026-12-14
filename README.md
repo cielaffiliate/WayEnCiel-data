@@ -37,6 +37,7 @@ It contains information from:
   all CC BY 4.0. Area B/C rules checked against public sources; Rome rules pending human review.
 
 - **Spain** – ZBE Rondes de Barcelona: © Ajuntament de Barcelona, Open Data BCN, CC BY 4.0.
+- **Denmark** – Miljøzoner: © Københavns Kommune, © Aarhus Kommune (opendata.dk), CC BY 4.0.
   Access rule (no DGT label banned on working days 07:00-20:00) from public sources, pending human review.
 
 Each source's exact attribution text is also in `zones.v2.json` (`sources[].attribution`).
