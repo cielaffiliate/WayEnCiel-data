@@ -33,8 +33,8 @@ It contains information from:
   Access rules checked against lez.brussels, vlaanderen.be and slimnaarantwerpen.be.
 
 - **Italy** – ZTL, Area B and Area C: © Comune di Milano; ZTL: © Comune di Bologna,
-  © Comune di Genova; ZTL Centro Storico and Fascia Verde (Rome): © Roma Servizi per la Mobilità;
-  all CC BY 4.0. Area B/C rules checked against public sources; Rome rules pending human review.
+  © Comune di Genova; ZTL Firenze: © Comune di Firenze; ZTL Centro Storico and Fascia Verde (Rome): © Roma Servizi per la Mobilità;
+  all CC BY 4.0. Area B/C rules checked against public sources; Rome and Florence rules pending human review.
 
 - **Spain** – ZBE Rondes de Barcelona: © Ajuntament de Barcelona, Open Data BCN, CC BY 4.0.
 - **Spain** – ZBE Zaragoza: Origen de los datos: Ayuntamiento de Zaragoza (actualizado 15/07/2025), under the city's general reuse conditions.
