@@ -37,6 +37,7 @@ It contains information from:
   all CC BY 4.0. Area B/C rules checked against public sources; Rome and Florence rules pending human review.
 
 - **Spain** – ZBE Rondes de Barcelona: © Ajuntament de Barcelona, Open Data BCN, CC BY 4.0.
+- **Spain** – ZBE perimeters and rules from the national feed: Dirección General de Tráfico, Punto de Acceso Nacional (nap.dgt.es), CC BY 4.0.
 - **Spain** – ZBE Madrid, ZBEDEP Distrito Centro and Plaza Elíptica: © Ayuntamiento de Madrid, datos.madrid.es / geoportal.madrid.es, CC BY 4.0.
 - **Spain** – ZBE Zaragoza: Origen de los datos: Ayuntamiento de Zaragoza (actualizado 15/07/2025), under the city's general reuse conditions.
 - **England** – Clean Air Zones: contains public sector information licensed under the Open Government Licence v3.0 (Transport for West Midlands, Bristol City Council, Sheffield City Council).
