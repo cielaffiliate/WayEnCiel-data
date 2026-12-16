@@ -37,6 +37,7 @@ It contains information from:
   all CC BY 4.0. Area B/C rules checked against public sources; Rome and Florence rules pending human review.
 
 - **Italy** – ZTL Bergamo: © Comune di Bergamo, dati.lombardia.it, CC BY 4.0; ZTL Trento: © Comune di Trento, CC BY 4.0.
+- **Italy** – ZTL Torino: © Città di Torino, Geoportale, CC BY 4.0.
 - **Portugal** – Zonas de Emissões Reduzidas: Município de Lisboa, dados.gov.pt, CC BY.
 - **Spain** – ZBE perimeters and rules from the national feed: Dirección General de Tráfico, Punto de Acceso Nacional (nap.dgt.es), CC BY 4.0.
 - **Spain** – ZBE Madrid, ZBEDEP Distrito Centro and Plaza Elíptica: © Ayuntamiento de Madrid, datos.madrid.es / geoportal.madrid.es, CC BY 4.0.
