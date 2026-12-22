@@ -1,10 +1,10 @@
 {
   "schemaVersion": 2,
-  "datasetVersion": "20261216T035756Z",
-  "generatedAt": "2026-12-16T03:57:56Z",
-  "sha256": "8a043841ecbdd86370330005a7bd03310ba68e7422a59b0cf392b1212482f180",
-  "sizeBytes": 2056653,
-  "zoneCount": 214,
+  "datasetVersion": "20261217T035701Z",
+  "generatedAt": "2026-12-17T03:57:01Z",
+  "sha256": "8c2ee8e6d3c7cae2219713a37f24643d9b399b57e09d2d93740dbbc21f7ac2f0",
+  "sizeBytes": 2115566,
+  "zoneCount": 229,
   "requiresReview": false,
   "unchanged": false
 }
