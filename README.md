@@ -20,6 +20,9 @@ It contains information from:
 
 - **France** – Base nationale consolidée des Zones à Faibles Émissions,
   transport.data.gouv.fr, licence ODbL 1.0
+- **Paris** – Zone à faibles émissions, Ville de Paris, licence ODbL 1.0
+- **Grand Paris, Grenoble (cars)** – perimeters derived from IGN BD TOPO (2026) and
+  Grenoble-Alpes Métropole data, Licence Ouverte 2.0 (Etalab)
 - **Germany** – Umweltzonen in Deutschland, © Umweltbundesamt (UBA),
   Datenlizenz Deutschland – Namensnennung – Version 2.0 (https://www.govdata.de/dl-de/by-2-0).
   Zone status and sticker rules checked against the UBA overview at https://gis.uba.de/website/umweltzonen/
