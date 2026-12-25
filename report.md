@@ -1,15 +1,9 @@
-# Zone data update 20261224T165915Z
+# Zone data update 20261225T041003Z
 
-**HUMAN REVIEW REQUIRED** (some changes reduce warnings)
+Safe to auto-publish (only tightening/neutral changes)
 
-Summary: {'tightening': 4, 'neutral': 165, 'unknown': 2}
+Summary: {'neutral': 92}
 
-- `FR:200054781-ZFE-001` added → **tightening** 
-- `FR:200040715-ZFE-cars` added → **tightening** 
-- `FR:217500016-ZFE-001` rules → **unknown** 
-- `FR:243400017-ZFE-001` geometry → **tightening** area +122.1%
-- `FR:243400017-ZFE-001` rules → **tightening** 
-- `FR:243500139-ZFE-001` rules → **unknown** 
 
 ## Sources
 - fr-bnzfe: 31 zones, licence ODbL-1.0, upstream modified 2026-12-17T15:30:06.020000+00:00
@@ -42,6 +36,8 @@ Confidence: {'medium': 128, 'low': 80, 'high': 23}
 - it-ztl-extra skipped 15: bergamo:VIA CAPPUCCINI (periodo Scolastica: hours not modelled), bergamo:VIA RABONI (periodo Temporale: hours not modelled), bergamo:VIA ORIO (periodo Temporale: hours not modelled), bergamo:Quartiere FINARDI (periodo Temporale: hours not modelled), bergamo:VIA PRADELLO (periodo Scolastica: hours not modelled), bergamo:Stadio (periodo Temporale: hours not modelled), bergamo:VIA VACHA (periodo Scolastica: hours not modelled), bergamo:VIA DON BEPO VAVASSORI (periodo Scolastica: hours not modelled), bergamo:VIA SYLVA (periodo Scolastica: hours not modelled), bergamo:VIA CADORNA (periodo Scolastica: hours not modelled)
 
 ## Notes
+- SOURCE FAILED be-lez: TimeoutError: The read operation timed out
+- be-lez: kept 3 zones from previous release
 - SOURCE FAILED es-madrid: HTTPError: HTTP Error 403: Forbidden
 - es-madrid: kept 3 zones from previous release
 - SOURCE FAILED gb-caz: URLError: <urlopen error timed out>
@@ -54,7 +50,7 @@ Confidence: {'medium': 128, 'low': 80, 'high': 23}
 - de-uba: ok
 - nl-ndw: ok
 - gb-tfl: ok
-- be-lez: ok
+- be-lez: failed (kept 3 previous zones) - TimeoutError: The read operation timed out
 - it-milano: ok
 - it-ztl: ok
 - it-firenze: ok
