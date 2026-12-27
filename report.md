@@ -1,4 +1,4 @@
-# Zone data update 20261226T040014Z
+# Zone data update 20261227T040601Z
 
 Safe to auto-publish (only tightening/neutral changes)
 
@@ -10,7 +10,7 @@ Summary: {'neutral': 133}
 - fr-paris: 1 zones, licence ODbL-1.0, upstream modified 2026-12-11T08:42:18+00:00
 - fr-metropoles: 2 zones, licence etalab-2.0, upstream modified 2026-12-24
 - de-uba: 51 zones, licence DL-DE-BY-2.0, upstream modified 2025-06-24T09:45:04.487Z
-- nl-ndw: 41 zones, licence CC0-1.0, upstream modified 2026-12-24T06:00:00.000574807Z
+- nl-ndw: 41 zones, licence CC0-1.0, upstream modified 2026-12-25T06:00:00.001772254Z
 - gb-tfl: 2 zones, licence OGL-UK-2.0, upstream modified None
 - be-lez: 3 zones, licence CC-BY-4.0 / Modellicentie-Gratis-Hergebruik / ODbL-1.0, upstream modified None
 - it-milano: 24 zones, licence CC-BY-4.0, upstream modified None
