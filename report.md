@@ -1,8 +1,8 @@
-# Zone data update 20261229T051043Z
+# Zone data update 20261230T041139Z
 
 Safe to auto-publish (only tightening/neutral changes)
 
-Summary: {'neutral': 133}
+Summary: {'neutral': 95}
 
 
 ## Sources
@@ -38,8 +38,6 @@ Confidence: {'medium': 128, 'low': 80, 'high': 23}
 ## Notes
 - SOURCE FAILED es-madrid: HTTPError: HTTP Error 403: Forbidden
 - es-madrid: kept 3 zones from previous release
-- SOURCE FAILED gb-caz: URLError: <urlopen error timed out>
-- gb-caz: kept 3 zones from previous release
 
 ## Source health
 - fr-bnzfe: ok
@@ -60,7 +58,7 @@ Confidence: {'medium': 128, 'low': 80, 'high': 23}
 - it-ztl-extra: ok
 - pt-lisboa: ok
 - es-zaragoza: ok
-- gb-caz: failed (kept 3 previous zones) - URLError: <urlopen error timed out>
+- gb-caz: ok
 
 ## Not wired yet
 - gb-glasgow: server refuses connections from outside the UK (TLS EOF locally, timeout from GitHub runners)
