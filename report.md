@@ -1,8 +1,8 @@
-# Zone data update 20261230T041139Z
+# Zone data update 20261231T040958Z
 
 Safe to auto-publish (only tightening/neutral changes)
 
-Summary: {'neutral': 95}
+Summary: {'neutral': 136}
 
 
 ## Sources
@@ -10,7 +10,7 @@ Summary: {'neutral': 95}
 - fr-paris: 1 zones, licence ODbL-1.0, upstream modified 2026-12-11T08:42:18+00:00
 - fr-metropoles: 2 zones, licence etalab-2.0, upstream modified 2026-12-24
 - de-uba: 51 zones, licence DL-DE-BY-2.0, upstream modified 2025-06-24T09:45:04.487Z
-- nl-ndw: 41 zones, licence CC0-1.0, upstream modified 2026-12-28T06:00:00.002733496Z
+- nl-ndw: 41 zones, licence CC0-1.0, upstream modified 2026-12-29T06:00:00.001317553Z
 - gb-tfl: 2 zones, licence OGL-UK-2.0, upstream modified None
 - be-lez: 3 zones, licence CC-BY-4.0 / Modellicentie-Gratis-Hergebruik / ODbL-1.0, upstream modified None
 - it-milano: 24 zones, licence CC-BY-4.0, upstream modified None
@@ -36,7 +36,7 @@ Confidence: {'medium': 128, 'low': 80, 'high': 23}
 - it-ztl-extra skipped 15: bergamo:VIA CAPPUCCINI (periodo Scolastica: hours not modelled), bergamo:VIA RABONI (periodo Temporale: hours not modelled), bergamo:VIA ORIO (periodo Temporale: hours not modelled), bergamo:Quartiere FINARDI (periodo Temporale: hours not modelled), bergamo:VIA PRADELLO (periodo Scolastica: hours not modelled), bergamo:Stadio (periodo Temporale: hours not modelled), bergamo:VIA VACHA (periodo Scolastica: hours not modelled), bergamo:VIA DON BEPO VAVASSORI (periodo Scolastica: hours not modelled), bergamo:VIA SYLVA (periodo Scolastica: hours not modelled), bergamo:VIA CADORNA (periodo Scolastica: hours not modelled)
 
 ## Notes
-- SOURCE FAILED es-madrid: HTTPError: HTTP Error 403: Forbidden
+- SOURCE FAILED es-madrid: HTTPError: HTTP Error 503: Service Unavailable
 - es-madrid: kept 3 zones from previous release
 
 ## Source health
@@ -53,7 +53,7 @@ Confidence: {'medium': 128, 'low': 80, 'high': 23}
 - it-roma: ok
 - dk-miljozone: ok
 - es-dgt: ok
-- es-madrid: failed (kept 3 previous zones) - HTTPError: HTTP Error 403: Forbidden
+- es-madrid: failed (kept 3 previous zones) - HTTPError: HTTP Error 503: Service Unavailable
 - it-torino: ok
 - it-ztl-extra: ok
 - pt-lisboa: ok
